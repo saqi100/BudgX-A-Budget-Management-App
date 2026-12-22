@@ -1,0 +1,7 @@
+node_modules/
+# Never commit secrets or synced mail data
+*.env
+.env*
+secrets*
+state.json
+*.pdf

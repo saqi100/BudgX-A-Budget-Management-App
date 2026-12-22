@@ -1,0 +1,21 @@
+[Unit]
+Description=Actual credit card & loan sync (Gmail, read-only) in front of the Actual server
+After=network-online.target actual.service
+Wants=actual.service
+
+[Service]
+WorkingDirectory=%h/actual-cc/app
+Environment=PATH=%h/.local/node/bin:/usr/bin:/bin
+Environment=CC_LISTEN_HOST=127.0.0.1
+Environment=CC_LISTEN_PORT=5006
+Environment=CC_ACTUAL_URL=http://127.0.0.1:5016
+Environment=CC_SECRETS_FILE=%h/.config/actual-cc/secrets.env
+Environment=CC_DATA_DIR=%h/actual-data/cc-sync
+ExecStart=%h/.local/node/bin/node src/server.js
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

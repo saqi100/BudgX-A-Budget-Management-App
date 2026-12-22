@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`theme contrast > records the ratio of every known failure 1`] = `
+{
+  "dark: noticeText on noticeBackground": "2.75",
+  "light: warningText on tableBackground": "3.39",
+  "light: warningText on warningBackground": "2.90",
+  "midnight: buttonNormalTextHover on buttonNormalBackgroundHover": "3.08",
+  "midnight: menuAutoCompleteTextHover on menuAutoCompleteBackgroundHover": "2.27",
+  "midnight: noticeText on noticeBackground": "1.62",
+  "midnight: noticeTextDark on noticeBackground": "3.22",
+  "midnight: pillText on pillBackground": "3.36",
+}
+`;

@@ -1,0 +1,780 @@
+/*
+ * Shared design layer: motion, focus and surface utilities used across the
+ * desktop and phone layouts. Colors always come from theme variables so the
+ * light, dark and midnight themes (and custom themes) keep working.
+ */
+
+:root {
+  --fx-radius-card: 16px;
+  --fx-radius-control: 10px;
+  --fx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fx-shadow-card:
+    0 1px 2px color-mix(in srgb, var(--color-cardShadow) 8%, transparent),
+    0 8px 24px -14px
+      color-mix(in srgb, var(--color-cardShadow) 35%, transparent);
+  --fx-shadow-card-hover:
+    0 2px 4px color-mix(in srgb, var(--color-cardShadow) 10%, transparent),
+    0 16px 32px -16px
+      color-mix(in srgb, var(--color-cardShadow) 45%, transparent);
+  --fx-border-soft: color-mix(
+    in srgb,
+    var(--color-tableBorder) 85%,
+    transparent
+  );
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Gentle feedback on every button and link. */
+button,
+[role='button'],
+a {
+  transition:
+    background-color 0.18s var(--fx-ease),
+    border-color 0.18s var(--fx-ease),
+    box-shadow 0.18s var(--fx-ease),
+    color 0.18s var(--fx-ease),
+    transform 0.12s var(--fx-ease);
+}
+
+:where(button, a, [role='button']):focus-visible {
+  outline: 2px solid var(--color-accentBorder);
+  outline-offset: 2px;
+}
+
+/* Slim scrollbars on desktop. */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in srgb,
+        var(--color-pageTextSubdued) 35%,
+        transparent
+      )
+      transparent;
+  }
+}
+
+/* Press feedback for touch targets. */
+@media (pointer: coarse) {
+  :where(button, [role='button']):active,
+  :where(button)[data-pressed] {
+    transform: scale(0.98);
+  }
+}
+
+.fx-press:active {
+  transform: scale(0.94);
+}
+
+.fx-key:active {
+  background-color: var(--color-pillBackgroundLight) !important;
+}
+
+/* Elevated card. */
+.fx-card {
+  background-color: var(--color-tableBackground);
+  border: 1px solid var(--fx-border-soft);
+  border-radius: var(--fx-radius-card);
+  box-shadow: var(--fx-shadow-card);
+  transition:
+    box-shadow 0.25s var(--fx-ease),
+    transform 0.25s var(--fx-ease),
+    border-color 0.25s var(--fx-ease);
+  animation: fx-rise 0.35s var(--fx-ease) both;
+}
+
+@media (pointer: fine) {
+  .fx-card.fx-hover:hover {
+    box-shadow: var(--fx-shadow-card-hover);
+    transform: translateY(-1px);
+  }
+}
+
+/* Responsive grid for item cards: one column on phones, more when wide. */
+.fx-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  align-items: start;
+}
+
+/* Summary tiles: a grid on desktop, a swipeable strip on phones. */
+.fx-stats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+@media (max-width: 512px) {
+  .fx-stats {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 2px 0 6px;
+  }
+  .fx-stats::-webkit-scrollbar {
+    display: none;
+  }
+  .fx-stats > * {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+.fx-stat {
+  background-color: var(--color-tableBackground);
+  border: 1px solid var(--fx-border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--fx-shadow-card);
+  animation: fx-rise 0.35s var(--fx-ease) both;
+}
+
+.fx-stat-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-pageTextSubdued);
+}
+
+.fx-stat-value {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-pageText);
+}
+
+.fx-stat-accent {
+  background: var(--color-accent);
+  border-color: transparent;
+}
+
+.fx-stat-accent .fx-stat-label,
+.fx-stat-accent .fx-stat-value {
+  color: var(--color-accentContrast);
+}
+
+.fx-stat-accent .fx-stat-label {
+  opacity: 0.85;
+}
+
+/* Thin progress track. */
+.fx-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-tableBorder) 70%,
+    transparent
+  );
+  overflow: hidden;
+}
+
+.fx-track > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-accent);
+  transition: width 0.6s var(--fx-ease);
+}
+
+.fx-fade-in {
+  animation: fx-fade 0.2s ease both;
+}
+
+/* Phone pages fade in when opened. Opacity only: a transform here would
+   move position: fixed children while it runs. */
+.fx-page-in {
+  animation: fx-fade 0.22s ease backwards;
+}
+
+/* The Settings gear and the add button turn a little while pressed. */
+.fx-spin-press svg,
+.fx-add-press svg {
+  transition: transform 0.3s var(--fx-ease);
+}
+
+.fx-spin-press[data-pressed] svg {
+  transform: rotate(60deg);
+}
+
+.fx-add-press:active svg {
+  transform: rotate(45deg);
+}
+
+.fx-page-forward {
+  animation: fx-from-right 0.26s var(--fx-ease) backwards;
+}
+
+.fx-page-back {
+  animation: fx-from-left 0.26s var(--fx-ease) backwards;
+}
+
+.fx-sheet-up {
+  animation: fx-sheet 0.32s cubic-bezier(0.32, 0.72, 0.24, 1) backwards;
+}
+
+.fx-sheet-down,
+.fx-sheet-up[data-exiting] {
+  animation: fx-sheet-out 0.2s ease-out forwards;
+}
+
+.fx-overlay {
+  animation: fx-fade 0.25s ease backwards;
+}
+
+.fx-overlay[data-exiting] {
+  pointer-events: none;
+  animation: fx-fade-out 0.2s ease forwards;
+}
+
+.fx-toast-in {
+  animation: fx-toast 0.26s var(--fx-ease) backwards;
+}
+
+/* The chosen tab's icon, a chosen chip, and a number that was changed. */
+.fx-icon-pop {
+  animation: fx-icon-pop 0.2s ease-out;
+}
+
+.fx-select,
+.fx-chip[aria-pressed='true'] {
+  animation: fx-select 0.16s ease-out;
+}
+
+/* A new row glows for a moment, so it is easy to spot. */
+.fx-flash {
+  position: relative;
+}
+
+.fx-flash::after {
+  content: '';
+  position: absolute;
+  inset: 0 -8px;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0;
+  background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  animation: fx-flash 1.6s ease-out 0.25s;
+}
+
+/* A deleted row folds away; Undo opens it again. */
+.fx-fold {
+  overflow: hidden;
+  animation: fx-fold 0.28s ease-out 0.15s both;
+}
+
+.fx-unfold {
+  animation: fx-fold 0.28s ease-out reverse backwards;
+}
+
+/* Stand-ins while something loads. */
+.fx-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-tableBorder);
+}
+
+.fx-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-cardBackground) 70%, transparent),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: fx-shimmer 1.3s ease-in-out infinite;
+}
+
+.fx-fill {
+  transition: transform 0.5s var(--fx-ease);
+  animation: fx-fill 0.5s var(--fx-ease) 0.1s backwards;
+}
+
+.fx-save[data-disabled] {
+  opacity: 0.45;
+  color: var(--color-buttonPrimaryText) !important;
+  background-color: var(--color-accent) !important;
+}
+
+@keyframes fx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(56px);
+  }
+}
+
+@keyframes fx-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+}
+
+@keyframes fx-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+
+@keyframes fx-toast {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fx-icon-pop {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fx-select {
+  from {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes fx-flash {
+  15%,
+  45% {
+    opacity: 1;
+  }
+}
+
+/* max-height is the one layout property used: the rows below must close up. */
+@keyframes fx-fold {
+  from {
+    max-height: 72px;
+  }
+  to {
+    opacity: 0;
+    min-height: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@keyframes fx-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fx-fill {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes fx-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+/* The moving background: a colored glow and small lights floating up. */
+.fx-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Gradients instead of blur filters, so phones can move them cheaply. */
+.fx-ambient > span {
+  position: absolute;
+  width: 130%;
+  aspect-ratio: 1;
+  max-width: 900px;
+  border-radius: 50%;
+  opacity: 0.55;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-accent) 42%, transparent),
+    transparent
+  );
+  animation: fx-drift 16s ease-in-out infinite alternate;
+}
+
+.fx-ambient > span:nth-of-type(1) {
+  top: -260px;
+  left: -45%;
+}
+
+.fx-ambient > span:nth-of-type(2) {
+  top: -300px;
+  right: -55%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-heroHighlight) 60%, transparent),
+    transparent
+  );
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+.fx-ambient > span:nth-of-type(3) {
+  bottom: -320px;
+  right: -40%;
+  opacity: 0.4;
+  animation-duration: 25s;
+}
+
+.fx-ambient-launch > span {
+  opacity: 0.85;
+  animation-duration: 11s;
+}
+
+.fx-ambient > i {
+  position: absolute;
+  left: var(--x);
+  bottom: -20px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  opacity: 0;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 calc(var(--size) * 1.8)
+    color-mix(in srgb, var(--color-accent) 70%, transparent);
+  animation: fx-float var(--time) linear var(--delay) infinite;
+}
+
+.fx-ambient > i:nth-of-type(3n) {
+  background-color: var(--color-heroHighlight);
+  box-shadow: 0 0 calc(var(--size) * 2) var(--color-heroHighlight);
+}
+
+.fx-ambient-still > span {
+  animation: none;
+}
+
+/* The lime circle on the Home card breathes slowly. */
+.fx-hero-glow {
+  animation: fx-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes fx-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(70px, 60px) scale(1.15);
+  }
+  to {
+    transform: translate(-40px, 110px) scale(0.95);
+  }
+}
+
+@keyframes fx-float {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(var(--sway), -52vh, 0) scale(1.25);
+  }
+  85% {
+    opacity: 0.4;
+  }
+  to {
+    transform: translate3d(0, -105vh, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+
+@keyframes fx-breathe {
+  to {
+    transform: translate(-22px, 16px) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ambient > span,
+  .fx-ambient > i,
+  .fx-hero-glow {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Small uppercase heading above a group of rows, as in "ESSENTIALS". */
+.fx-section-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-pageTextSubdued);
+  padding: 18px 6px 8px;
+}
+
+.fx-section-label > :last-child {
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 500;
+}
+
+/* Rows grouped in one rounded card, divided by hairlines. */
+.fx-list.fx-list {
+  background-color: var(--color-tableBackground);
+  border: 1px solid var(--fx-border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.fx-list-row.fx-list-row {
+  border-bottom: 1px solid var(--fx-border-soft);
+}
+
+.fx-list-row:last-child,
+.fx-list > :last-child .fx-list-row.fx-list-row {
+  border-bottom: none;
+}
+
+.fx-track.fx-track-thin {
+  height: 4px;
+}
+
+.fx-track.fx-track-over > div {
+  background: var(--color-numberNegative);
+}
+
+/* Two to four options in a pill, the chosen one raised. */
+.fx-segmented.fx-segmented {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: var(--color-pillBackgroundLight);
+}
+
+.fx-segmented.fx-segmented > button {
+  flex: 1;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-pageTextSubdued);
+  white-space: nowrap;
+}
+
+.fx-segmented > button[aria-pressed='true'],
+.fx-segmented > button[aria-checked='true'],
+.fx-segmented > button[data-selected='true'] {
+  background-color: var(--color-accent);
+  color: var(--color-accentContrast);
+  font-weight: 600;
+}
+
+.fx-list [role='row']:last-child .fx-list-row.fx-list-row,
+.fx-list [role='option']:last-child .fx-list-row.fx-list-row {
+  border-bottom: none;
+}
+
+/* Transaction form: labelled rows in one card, values on the right. */
+.fx-txn-form.fx-txn-form {
+  margin: 4px 12px 0;
+  background-color: var(--color-tableBackground);
+  border: 1px solid var(--fx-border-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.fx-txn-form .fx-form-row.fx-form-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--fx-border-soft);
+}
+
+.fx-txn-form > .fx-form-row.fx-form-row:last-child {
+  border-bottom: none;
+}
+
+.fx-txn-form .fx-form-row > :first-child {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 84px;
+  flex-shrink: 0;
+  font-size: 14px !important;
+  color: var(--color-pageTextSubdued) !important;
+}
+
+.fx-txn-form .fx-form-row > :not(:first-child) {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0 auto !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.fx-txn-form .fx-form-row button span,
+.fx-txn-form .fx-form-row input {
+  text-align: right !important;
+  font-weight: 500;
+}
+
+.fx-txn-form input::-webkit-date-and-time-value {
+  text-align: right !important;
+}
+
+.fx-txn-form .fx-form-row input {
+  flex: 1;
+  width: 100%;
+}
+
+.fx-txn-form .fx-form-row button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fx-txn-form .fx-form-row > label,
+.fx-txn-form .fx-form-row > [role='switch'] {
+  flex: 0 0 auto;
+}
+
+/* The large amount on the transaction form. */
+.fx-big-amount input,
+.fx-big-amount span {
+  font-size: 44px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
+}
+
+.fx-txn-form .fx-form-row > :nth-child(2) {
+  flex: 1 1 auto;
+}
+
+.fx-txn-form .fx-form-row > :not(:first-child) > div {
+  border: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+/* Items in a list or page rise in one after another. */
+.fx-stagger > * {
+  animation: fx-rise 0.3s var(--fx-ease) backwards;
+}
+.fx-stagger > :nth-child(2) {
+  animation-delay: 35ms;
+}
+.fx-stagger > :nth-child(3) {
+  animation-delay: 70ms;
+}
+.fx-stagger > :nth-child(4) {
+  animation-delay: 105ms;
+}
+.fx-stagger > :nth-child(5) {
+  animation-delay: 140ms;
+}
+.fx-stagger > :nth-child(6) {
+  animation-delay: 175ms;
+}
+.fx-stagger > :nth-child(7) {
+  animation-delay: 210ms;
+}
+.fx-stagger > :nth-child(8) {
+  animation-delay: 245ms;
+}
+.fx-stagger > :nth-child(n + 9) {
+  animation-delay: 280ms;
+}
+
+/* Settings > Animations off. */
+html.fx-off *,
+html.fx-off *::before,
+html.fx-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Frosted glass over the moving background. The doubled class outranks the
+ * colors a button brings along. */
+.fx-glass.fx-glass {
+  background-color: color-mix(
+    in srgb,
+    var(--color-cardBackground) 42%,
+    transparent
+  );
+  background-image: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-cardBackground) 60%, transparent),
+    transparent 60%
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--color-pageTextSubdued) 28%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: var(--fx-shadow-card);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .fx-glass.fx-glass {
+    background-color: var(--color-cardBackground);
+  }
+}

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BudgX help guide</title>
+    <meta
+      name="description"
+      content="How to use BudgX, a smart app for budgeting and managing your finances"
+    />
+    <link rel="icon" href="/favicon.ico" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f8;
+        --card: #ffffff;
+        --text: #1c1c1e;
+        --muted: #5f6470;
+        --accent: #8719e0;
+        --line: #e4e4e8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121214;
+          --card: #1c1c1f;
+          --text: #f2f2f5;
+          --muted: #a4a7b0;
+          --accent: #b67cf2;
+          --line: #2c2c31;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Inter,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+      header p {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      h1 {
+        font-size: 32px;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 20px 0 4px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 24px 0;
+      }
+      nav a {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 14px;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--card);
+      }
+      section {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin: 16px 0;
+        scroll-margin-top: 16px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      code {
+        font-size: 14px;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Back to BudgX</a>
+      <header>
+        <h1>BudgX help guide</h1>
+        <p>A smart app for budgeting and managing your finances.</p>
+      </header>
+
+      <nav aria-label="Topics">
+        <a href="#getting-started">Getting started</a>
+        <a href="#budgeting">Budgeting</a>
+        <a href="#accounts">Accounts</a>
+        <a href="#transactions">Transactions</a>
+        <a href="#importing">Importing</a>
+        <a href="#rules">Rules</a>
+        <a href="#schedules">Recurring payments</a>
+        <a href="#cards">Credit cards</a>
+        <a href="#loans">Loans</a>
+        <a href="#savings-fire">Savings &amp; FIRE</a>
+        <a href="#reports">Reports</a>
+        <a href="#settings">Settings</a>
+        <a href="#privacy">Your account &amp; data</a>
+        <a href="#whats-new">What's new</a>
+        <a href="#support">Contact support</a>
+      </nav>
+
+      <section id="getting-started">
+        <h2>Getting started</h2>
+        <p>
+          On a phone BudgX opens on <strong>Home</strong>. Tap the round
+          <strong>+</strong> to add money in or out in a few taps,
+          <strong>Activity</strong> to see and search everything,
+          <strong>Budget</strong> to plan each category,
+          <strong>Insights</strong> to see where your money goes, and
+          <strong>More</strong> for accounts, statements and settings.
+        </p>
+        <p>
+          When BudgX opens you can <strong>Sign up</strong>,
+          <strong>Log in</strong>, <strong>Try without an account</strong>, or
+          <strong>Open a backup file</strong>. Signing up and logging in use
+          your email: BudgX sends you a code to type in, so there is no password
+          to remember.
+        </p>
+        <p>
+          If you use BudgX without logging in, a bar at the top reminds you that
+          your data is only on that device and will be lost if you delete the
+          app or clear its data. Tap <strong>Log in</strong> in that bar at any
+          time: your budget is kept and saved to your account.
+        </p>
+        <p>
+          BudgX picks your currency from your location (rupees in India, dollars
+          in the US, and so on); you can change it in Settings → Display &amp;
+          view. Then BudgX asks whether to start with example data.
+          <strong>Yes, show example data</strong> fills the app with sample
+          accounts, bills and spending for your region (Indian banks and shops
+          in India); the numbers are not real. <strong>Start empty</strong>
+          begins with zero. The first time you open a budget, BudgX offers a
+          short tour that opens each screen and taps its options for you, so you
+          see what each one does. You can skip it and start it again any time
+          from
+          <strong>Settings → Take the tour</strong>. BudgX always opens on the
+          Budget tab.
+        </p>
+        <h3>A good first hour</h3>
+        <ol>
+          <li>
+            In <strong>Accounts</strong>, add your bank accounts with their
+            current balances, then use <strong>Cards</strong> and
+            <strong>Loans</strong> at the top to add those.
+          </li>
+          <li>
+            On the <strong>Budget</strong> tab, open
+            <strong>Expenses</strong> and tap <strong>Set budget</strong> on
+            each category and type how much you can spend on it this month.
+          </li>
+          <li>Record or import this month's spending.</li>
+          <li>Add your savings and set up the FIRE calculator.</li>
+        </ol>
+      </section>
+
+      <section id="budgeting">
+        <h2>Budgeting</h2>
+        <p>
+          BudgX uses envelope budgeting: you give every rupee you have a job.
+          Money you've received shows as <strong>To Budget</strong>. Move it
+          into categories (Food, Rent, Bills, Savings…) until To Budget is zero.
+        </p>
+        <p>
+          The Budget tab has two views under the month:
+          <strong>Expenses</strong> (each spending category with its budget and
+          what you've spent) and <strong>Income</strong> (each kind of income
+          you receive).
+        </p>
+        <ul>
+          <li>
+            <strong>+ Add group</strong> creates a new group such as Bills or
+            Kids; <strong>+ Category</strong> next to a group adds a category
+            inside it.
+          </li>
+          <li>
+            <strong>Show hidden categories</strong> brings back categories you
+            hid.
+          </li>
+          <li>
+            On each category, tap the amount to change the budget and
+            <strong>+ Add spending</strong> to record money spent on it.
+          </li>
+          <li>
+            On <strong>Income</strong>,
+            <strong>+ Add income source</strong> adds rent, freelance work,
+            interest or any other income.
+          </li>
+        </ul>
+        <h3>Setting a budget</h3>
+        <ol>
+          <li>Pick the month with the big arrows at the top.</li>
+          <li>Open <strong>Expenses</strong>.</li>
+          <li>
+            Tap <strong>Set budget</strong> on a category (or the amount button,
+            to change it).
+          </li>
+          <li>
+            Type the amount in whole rupees, for example
+            <code>5000</code> for ₹5,000, and tap <strong>Done</strong>.
+          </li>
+        </ol>
+        <p>
+          Each category card then shows what's left at the top right and what
+          you've spent below. The same sheet can copy last month's budget or use
+          your 3, 6 or 12 month average.
+        </p>
+        <ul>
+          <li>
+            <strong>Budgeted</strong> is what you planned for a category this
+            month, <strong>Spent</strong> is what you actually spent, and
+            <strong>Balance</strong> is what's left.
+          </li>
+          <li>
+            A leftover balance rolls into next month, so irregular costs such as
+            insurance can build up over time.
+          </li>
+          <li>
+            If a category goes negative (shown in red), move money from another
+            category to cover it.
+          </li>
+        </ul>
+        <p class="note">
+          Prefer a simpler style? Settings → General → Budget lets you switch to
+          tracking budgeting, where each category resets every month.
+        </p>
+      </section>
+
+      <section id="accounts">
+        <h2>Accounts</h2>
+        <p>
+          Bank accounts, credit cards and loans share the Accounts tab. Use
+          <strong>Bank</strong>, <strong>Cards</strong> and
+          <strong>Loans</strong> at the top to switch between them.
+        </p>
+        <p>
+          Add an account for each bank account, wallet or cash you use.
+          <strong>On budget</strong> accounts (bank, cash) feed your budget.
+          <strong>Off budget</strong> accounts (investments, property) count
+          toward your net worth but not your monthly budget.
+        </p>
+        <p>
+          When an account's balance differs from your bank, use
+          <strong>Reconcile</strong> on the account page to enter the bank's
+          balance; BudgX adds an adjustment so the two match.
+        </p>
+      </section>
+
+      <section id="transactions">
+        <h2>Transactions</h2>
+        <p>
+          Add a transaction with the <strong>+</strong> button. Choose
+          <strong>Debit</strong> for money out and <strong>Credit</strong> for
+          money in, then pick the payee and category.
+        </p>
+        <ul>
+          <li>
+            <strong>Transfers</strong> between your own accounts (for example
+            paying a credit card bill from your bank) are not income or
+            spending. Choose the other account as the payee.
+          </li>
+          <li>
+            <strong>Split</strong> a transaction to spread one payment over
+            several categories.
+          </li>
+          <li>
+            <strong>Payees</strong> and <strong>tags</strong> can be renamed,
+            merged and managed from the sidebar's More menu.
+          </li>
+        </ul>
+      </section>
+
+      <section id="importing">
+        <h2>Importing</h2>
+        <p>
+          On a phone, open <strong>More</strong> and tap the upload button next
+          to an account. Choose a PDF, Excel, CSV, OFX, QFX or QIF statement,
+          check the list and save. If a PDF has a password, BudgX asks for it,
+          uses it only to open the file and never keeps it. Scanned PDFs cannot
+          be read. Upload a statement again, or one with overlapping dates, and
+          entries you already have are skipped; two equal payments on one day
+          stay two. If you typed in a balance when adding the account, older
+          entries do not change it.
+        </p>
+        <p>
+          If BudgX cannot tell which column is which, it asks you to choose the
+          date, debit, credit, transaction ID and so on, or to reject the file.
+          <strong>Change columns</strong> does the same for any PDF, Excel or
+          CSV statement. BudgX warns you when the amounts do not match the
+          balance in the file.
+        </p>
+        <p>
+          On a computer, open an account and choose <strong>Import</strong> to
+          load a bank statement. BudgX reads CSV, OFX, QFX and QIF files, plus
+          Excel and PDF statements from many Indian banks, including
+          password-protected ones. Passwords are used only to open the file and
+          are never saved.
+        </p>
+        <p>
+          After import, BudgX matches the statement's closing balance and
+          adjusts the account so it agrees with your bank. Already-imported
+          transactions are skipped.
+        </p>
+        <p>
+          To move an existing budget into BudgX, close any open budget and
+          choose <strong>Import my budget</strong> on the start screen. BudgX
+          backup files and YNAB exports are supported.
+        </p>
+      </section>
+
+      <section id="rules">
+        <h2>Rules</h2>
+        <p>
+          Rules tidy up transactions automatically: rename "SWIGGY*1234" to
+          Swiggy, set the category, or add a note. Create them from
+          <strong>More → Rules</strong>, or from a transaction you just edited.
+          BudgX also learns categories from your edits and suggests rules.
+        </p>
+      </section>
+
+      <section id="schedules">
+        <h2>Recurring payments</h2>
+        <p>
+          Recurring payments (called Schedules before) track bills and income
+          that repeat: rent, SIPs, EMIs, salary. BudgX shows upcoming ones in
+          your account so you can see what is due, and can add them for you on
+          the day. Set them up on a computer or in a wide window; existing ones
+          keep working on your phone.
+        </p>
+      </section>
+
+      <section id="cards">
+        <h2>Credit cards</h2>
+        <p>
+          In Accounts → <strong>Cards</strong>, you see every card with its
+          credit used, limit and amount due. Add a card with its issuer and last
+          4 digits.
+        </p>
+        <ul>
+          <li>
+            <strong>Amount due</strong>: enter it from your bill, or upload the
+            statement to fill it in.
+          </li>
+          <li>
+            <strong>Pay this card from</strong>: choose your bank account. Bill
+            payments are then recorded as transfers, so they never count as
+            income or spending twice.
+          </li>
+          <li>
+            <strong>Installment plans</strong> (EMIs on a card) can be added as
+            loans so you see what's left to pay.
+          </li>
+        </ul>
+      </section>
+
+      <section id="loans">
+        <h2>Loans</h2>
+        <p>
+          In Accounts → <strong>Loans</strong>, add home, car, personal, student
+          or business loans from your loan papers: amount, interest rate, tenure
+          and first payment date. BudgX works out the EMI schedule and shows
+          payments made and left, the next payment, interest paid and what you
+          still owe.
+        </p>
+        <p>
+          Update <strong>Outstanding now</strong> from your lender's statement
+          whenever you like, for example after a prepayment, and BudgX adjusts
+          the loan account's balance.
+        </p>
+      </section>
+
+      <section id="savings-fire">
+        <h2>Savings &amp; FIRE</h2>
+        <p>
+          The Savings tab has two views: <strong>Savings</strong> for what you
+          have saved, and <strong>FIRE calculator</strong> for when you could
+          stop depending on a salary.
+        </p>
+        <h3>Savings</h3>
+        <p>
+          Add each place your savings are kept: savings accounts, fixed
+          deposits, retirement accounts (PPF, EPF, NPS), mutual funds, stocks,
+          real estate, gold and more. For each one you set its current value,
+          how much you add each month, its expected yearly return and, if it has
+          one, a maturity date and a goal. BudgX shows the total saved, progress
+          toward each goal and what each saving may be worth in 10 years.
+          Savings stay separate from your day-to-day spending, so they don't
+          look like expenses.
+        </p>
+        <h3>What FIRE means</h3>
+        <p>
+          FIRE stands for <strong>Financial Independence, Retire Early</strong>.
+          You are financially independent when your investments can pay for your
+          living costs for the rest of your life, so working becomes a choice.
+        </p>
+        <h3>How BudgX works it out</h3>
+        <ol>
+          <li>
+            <strong>Your FIRE number</strong> is the amount you need invested.
+            It is your yearly expenses divided by a
+            <strong>safe withdrawal rate</strong>. With ₹50,000 a month
+            (₹6,00,000 a year) and a 3.5% rate, that is ₹6,00,000 ÷ 0.035 ≈
+            ₹1.71 crore. At 3.5% you take out only a small slice each year, so
+            the money should last.
+          </li>
+          <li>
+            <strong>Inflation</strong> raises that number every year, so BudgX
+            also shows it in the money of the year you want to retire.
+          </li>
+          <li>
+            <strong>Your savings</strong> that are marked "Count toward my FIRE
+            number" are added up. Each month BudgX grows them by the expected
+            return and adds what you invest monthly, raising that amount every
+            year by your <strong>step-up</strong>.
+          </li>
+          <li>
+            The month your savings overtake the inflation-adjusted FIRE number
+            is your <strong>FIRE age</strong>. The chart shows both lines year
+            by year, and the progress bar shows how far along you are today.
+          </li>
+        </ol>
+        <h3>Tips</h3>
+        <ul>
+          <li>
+            <strong>Use my last 12 months</strong> fills in your monthly
+            expenses from what you actually spent.
+          </li>
+          <li>
+            3.5% is a cautious withdrawal rate for India, where inflation is
+            higher; 4% is the classic rule from US studies.
+          </li>
+          <li>
+            Tick <strong>Subtract what I still owe on loans</strong> to count
+            only what you truly own.
+          </li>
+          <li>
+            Leave out an emergency fund or money for a near-term goal: it isn't
+            for retirement.
+          </li>
+        </ul>
+        <p class="note">
+          These are estimates based on your assumptions, not financial advice.
+        </p>
+      </section>
+
+      <section id="reports">
+        <h2>Reports</h2>
+        <p>
+          Reports show where your money goes: spending by category, income
+          against expenses, net worth over time and cash flow. Transfers, credit
+          card payments and opening balances are left out, so the numbers
+          reflect real income and spending. Build your own report with
+          <strong>Create new report</strong>.
+        </p>
+        <p>
+          On a phone, open <strong>Insights</strong> and pick a month at the
+          top; it applies to both views. <strong>Summary</strong> shows Ready to
+          assign, what you budgeted and spent, a ring showing how much of your
+          income is spent, left to spend and saved, and any alerts.
+          <strong>Detailed</strong> has the charts. Under Top categories a
+          calendar shows money in (green) and out (orange) on each day. Choose 3
+          months or Year to see a calendar for every month in it, or Custom to
+          pick your own dates, up to one year.
+        </p>
+        <p>
+          The share button at the top of Insights makes a
+          <strong>monthly report</strong>: income, spending, budget, spending by
+          day and biggest payments on one page. Open it, share it as a web page
+          file, or, when you are logged in, email it to yourself: now, every
+          week or every month on the day and time you choose. It only goes to
+          the address you log in with, and it is as recent as the last time
+          BudgX saved your budget. To stop, switch the schedule off or press
+          Unsubscribe in your mail app.
+        </p>
+      </section>
+
+      <section id="settings">
+        <h2>Settings</h2>
+        <p>
+          Settings holds your currency, number format, budget type and backups.
+          <strong>Display &amp; view</strong> holds the theme, background motion
+          and, on phones, which tabs show: <strong>Basic</strong> (Budget, Bank
+          &amp; Cards, Savings and Reports), <strong>Advanced</strong> (every
+          tab) or <strong>Custom</strong>, plus the order of the tabs. The app
+          version is at the bottom of Settings.
+        </p>
+        <p>
+          <strong>Export budget</strong> saves a full backup of your budget as a
+          .zip file. Open it in BudgX on a computer, tablet or another phone: on
+          the start screen choose <strong>Import my budget</strong>, then
+          <strong>BudgX backup</strong>. <strong>Sign out</strong> is at the
+          bottom of Settings, under the app version.
+        </p>
+        <p>
+          On a phone, tap the round picture at the top right for your
+          <strong>Profile</strong>: add a picture and your name, and see your
+          email and when your budget was last saved. The picture and name are
+          kept with your budget. Settings is under <strong>More</strong>.
+        </p>
+      </section>
+
+      <section id="privacy">
+        <h2>Your account &amp; data</h2>
+        <ul>
+          <li>
+            Your budget is stored privately for your account in India (Mumbai)
+            and saved a few seconds after each change. Nobody else can read it.
+          </li>
+          <li>
+            BudgX never asks for your bank passwords, card numbers or ID
+            numbers.
+          </li>
+          <li>
+            <strong>Sign out</strong> (in Profile or Settings) removes your
+            budget from that device. Sign in again to get it back.
+          </li>
+          <li>
+            If you edit on two devices at once, BudgX asks you to reload instead
+            of overwriting your other device's changes.
+          </li>
+          <li>
+            <strong>Delete account</strong> permanently removes your account and
+            your saved budget. It can't be undone, so export a backup first if
+            you want one.
+          </li>
+        </ul>
+      </section>
+
+      <section id="whats-new">
+        <h2>What's new</h2>
+        <h3>December 2026</h3>
+        <ul>
+          <li>
+            A fresh green look on every screen, with soft lights drifting behind
+            the pages. Turn the movement off with
+            <strong>Settings &gt; Animations</strong>, or with your phone's own
+            Reduce Motion setting.
+          </li>
+          <li>
+            Pages slide the way you tap, new entries light up in the list, and
+            deleting an entry on a phone folds it away with an
+            <strong>Undo</strong> button instead of asking first.
+          </li>
+          <li>
+            Going over a limit? Tap <strong>Fix it</strong> on Home to move
+            money from another category or carry it to next month.
+          </li>
+          <li>
+            Fixed BudgX getting stuck while opening after you sign in. If it
+            ever can't start, the screen now says why, and
+            <strong>Reset local data</strong> clears this device and downloads
+            your saved budget again.
+          </li>
+          <li>
+            You can now <strong>Try without an account</strong> from the first
+            screen.
+          </li>
+          <li>
+            Screens come alive: cards rise in, bars fill and totals count up.
+            Turn this off with <strong>Settings &gt; Animations</strong>.
+          </li>
+          <li>
+            <strong>+</strong> is now a small round button above the bottom bar,
+            and phone Settings is one plain list with switches for hiding
+            balances, paise and cents, and animations.
+          </li>
+          <li>
+            <strong>Activity</strong> lists every entry by day (Today,
+            Yesterday, then dates) with a picture for each category and a search
+            box. Tap an entry to edit or delete it.
+          </li>
+          <li>
+            <strong>Budget</strong> shows Planned, Spent and Left for the month,
+            then each category with a bar and what is left or over. Tap a
+            category to change its monthly limit, or
+            <strong>+ Add category</strong> to add one. Groups, income, renaming
+            and deleting are under
+            <strong>More &gt; Advanced &gt; Edit categories</strong>.
+          </li>
+          <li>
+            A simpler phone app. The bottom bar is now
+            <strong>Home · Activity · Budget · Insights · More</strong>, in a
+            calm green look. <strong>Home</strong> shows what is left to spend
+            this month and how much that is per day, anything overspent with a
+            quick fix, your top spending and recent activity.
+          </li>
+          <li>
+            <strong>+</strong> opens a quick add: choose Money out, Money in or
+            Transfer, type the amount, tap a category and save. A message with
+            <strong>Undo</strong> confirms every save.
+          </li>
+          <li>
+            The eye at the top of every tab hides all amounts, and shows them
+            again.
+          </li>
+          <li>
+            <strong>More</strong> holds accounts, bank statement upload, Savings
+            &amp; FIRE, settings and help. If BudgX takes too long to open, you
+            now get Retry, Reset local data and Sign out buttons.
+          </li>
+          <li>
+            On phones, Insights (previously Reports) has two views:
+            <strong>Summary</strong> (the month at a glance) and
+            <strong>Detailed</strong> (charts, top categories and a calendar of
+            money in and out). The month at the top applies to both.
+          </li>
+          <li>
+            Open, share or email a monthly report from the share button on
+            Insights, once or on a schedule.
+          </li>
+          <li>
+            BudgX now also opens inside phone preview sites and other pages that
+            embed it.
+          </li>
+          <li>
+            Expenses: add groups and categories, show hidden categories, and add
+            spending right from a category. Income: add income sources.
+          </li>
+          <li>A ring chart on Summary shows spent, left to spend and saved.</li>
+          <li>
+            Currency follows your location, and example data is optional and
+            matches your region.
+          </li>
+          <li>The tour now opens each screen and shows its options in use.</li>
+          <li>
+            Sign in with your email; your budget follows you to any device.
+          </li>
+          <li>New name, logo and look: BudgX.</li>
+          <li>
+            Phone screens redesigned, with large titles and a budget card.
+          </li>
+          <li>A guided tour for new users and this help guide.</li>
+          <li>The Savings &amp; FIRE page explains how FIRE is worked out.</li>
+          <li>
+            Simpler Budget tab: a big month switcher, a
+            <strong>Set budget</strong> button on every category and amounts
+            typed in whole rupees.
+          </li>
+          <li>
+            Settings tidied up, with one Display &amp; view page; the app always
+            opens on Budget.
+          </li>
+          <li>
+            A BudgX opening animation, then Sign up, Log in or Import existing
+            BudgX data.
+          </li>
+          <li>
+            Budget split into Summary, Expenses and Income; Savings split into
+            Savings and FIRE calculator.
+          </li>
+          <li>
+            Accounts holds bank accounts, credit cards and loans together.
+          </li>
+        </ul>
+      </section>
+
+      <section id="support">
+        <h2>Contact support</h2>
+        <p>
+          Reply to any BudgX sign-in email and tell us what happened, what you
+          expected, and which screen you were on. A screenshot helps.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
